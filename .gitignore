@@ -210,3 +210,9 @@ scratch/
 n38701.db
 .idea/
 .Rproj.user
+n38701_analysis.db
+
+# Vendored chart library - re-fetch with:
+#   curl -o app/static/vendor/plotly.min.js \
+#     https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly.min.js
+app/static/vendor/plotly.min.js

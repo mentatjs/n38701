@@ -31,6 +31,17 @@ def get_arg_parser():
     general.add_argument("--load-file", help="Load using csv format")
     general.add_argument("--analyze-error", help="Generate plot of error codes over time")
 
+    dash = parser.add_argument_group(
+        "Dashboard", "Typed analysis database and the web dashboard over it")
+    dash.add_argument("--build", metavar="CSV_DIR", nargs="?", const="scratch",
+                      help="Re-ingest the exports into the analysis database and derive "
+                           "summaries and findings (default directory: scratch)")
+    dash.add_argument("--serve", action="store_true",
+                      help="Serve the dashboard at http://127.0.0.1:8701")
+    dash.add_argument("--db", default="n38701_analysis.db",
+                      help="Analysis database used by --build and --serve")
+    dash.add_argument("--port", type=int, default=8701, help="Port for --serve")
+
     return parser
 
 
@@ -52,6 +63,24 @@ def run():
         data.analyze_error(error_code=error_code)
         return
 
+    if args.build:
+        from app import analysis, etl
+        etl.build(csv_dir=args.build, db_path=args.db)
+        analysis.build(args.db)
+        return
+
+    if args.serve:
+        import os
+        import uvicorn
+        if not os.path.exists(args.db):
+            raise SystemExit(f"{args.db} not found - run `python cli.py --build` first")
+        os.environ["N38701_DB"] = os.path.abspath(args.db)
+        logger.info(f"Dashboard on http://127.0.0.1:{args.port}")
+        uvicorn.run("app.api:app", host="127.0.0.1", port=args.port)
+        return
+
+    parser.print_help()
+
 def execute():
     try:
         start_time = time.perf_counter()
@@ -63,4 +92,5 @@ def execute():
         logger.error(e, stack_info=False, exc_info=True)
 
 
-execute()
+if __name__ == "__main__":
+    execute()

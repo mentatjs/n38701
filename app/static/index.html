@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N38701 Engine Monitor</title>
+<link rel="stylesheet" href="/app.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9992;</text></svg>">
+<!-- Plotly is vendored so the dashboard works with no network - useful at a
+     hangar. The CDN is only a fallback if the local copy is missing. -->
+<script src="/vendor/plotly.min.js"></script>
+<script>
+  window.Plotly || document.write(
+    '<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly.min.js"><\/script>');
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1 id="tail">N38701</h1>
+    <span class="sub" id="sub">Engine monitor</span>
+  </div>
+  <nav class="tabs">
+    <a href="#/" data-tab="dash">Dashboard</a>
+    <a href="#/flights" data-tab="flights">Flights</a>
+    <a href="#/trends" data-tab="trends">Trends</a>
+    <a href="#/fleet" data-tab="fleet">Fleet analysis</a>
+    <a href="#/events" data-tab="events">Discrepancies</a>
+    <a href="#/quality" data-tab="quality">Data quality</a>
+  </nav>
+  <button class="iconbtn" id="theme" title="Light / dark / follow the system">Auto</button>
+</header>
+<main id="view"><div class="loading">Loading&hellip;</div></main>
+<script src="/app.js"></script>
+</body>
+</html>
