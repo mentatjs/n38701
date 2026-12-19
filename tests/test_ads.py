@@ -13,7 +13,7 @@ from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from app import ads, ads_faa                                     # noqa: E402
+from app import ads, ads_faa, logbook_pages                      # noqa: E402
 
 TODAY = date(2026, 12, 19)
 
@@ -232,6 +232,23 @@ class TestHoursAndRecords(Tracker):
             self.log(date_=date(2999, 1, 1))
         with self.assertRaises(ValueError):
             ads.add_compliance(self.analysis, ad_number="2013-02-13", task="nope", date_=TODAY)
+
+
+class TestLogbookPages(unittest.TestCase):
+    def test_only_new_pages_come_back_and_done_records_what_was_rendered(self):
+        with tempfile.TemporaryDirectory() as logs:
+            scans = {"a.pdf": {1: "h1", 2: "h2"}}
+
+            def hashes(pdf):
+                return scans[os.path.basename(pdf)]
+            open(os.path.join(logs, "a.pdf"), "w").close()
+            with mock.patch.object(logbook_pages, "LOGS", logs), \
+                    mock.patch.object(logbook_pages, "page_hashes", hashes), \
+                    mock.patch.object(logbook_pages, "render"):
+                self.assertEqual(len(logbook_pages.prepare()), 2)
+                scans["a.pdf"][3] = "h3"           # arrives after rendering
+                self.assertEqual(logbook_pages.mark_done(), 2)
+                self.assertEqual(list(logbook_pages.prepare().values()), ["a, page 3"])
 
 
 class TestReviews(unittest.TestCase):

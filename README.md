@@ -151,6 +151,9 @@ It is a tracking aid, not an airworthiness record. Summaries in
 to check it against, and stay "not confirmed" until someone signs them off.
 An AD with no compliance record never shows as OK.
 
+To check new logbook scans against the tracker, put the PDFs in `.logs/` and ask Claude
+Code for `/logbook-check`. It reads only pages it has not seen before.
+
 Compliance records live in `n38701_ads.db`, separate from the analysis database
 so that `--build` cannot delete them. Every change also rewrites
 `n38701_ads_backup.json`; keep a copy of that file somewhere safe.

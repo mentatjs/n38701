@@ -121,6 +121,11 @@ serial numbers in the `component` table; use `check`, not a guess, when it turns
 on an installed part or a service bulletin list. A changed document makes the AD
 unread again.
 
+**Logbook scans** live in `.logs/` (PDFs, page images and transcripts are ignored by git: they
+hold signatures and personal details). `/logbook-check` reads new pages and compares
+them with the tracker; `app/logbook_pages.py` keeps track of which pages were read.
+Findings and open questions are in `.logs/ad_cross_check.md`.
+
 ## Domain rules that are not obvious from the code
 
 **Limits carry a `gate`** — the engine regime they apply in (`running` RPM>500,

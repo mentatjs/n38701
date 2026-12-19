@@ -223,3 +223,9 @@ app/static/vendor/plotly.min.js
 n38701_ads.db
 n38701_ads.db-journal
 ad_documents/
+
+# Logbook scans, and page images and transcriptions made from them. They hold
+# signatures and personal details. ad_cross_check.md and read_pages.json are kept.
+.logs/*.pdf
+.logs/pages/
+.logs/transcripts/

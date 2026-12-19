@@ -857,5 +857,41 @@
   ],
   "sha256": "25b1da7494fab97802c69e52af7dd1247fe616aa0ee8f066b7586c64a4d3b577",
   "read_on": "2026-12-19"
+ },
+ "76-07-12": {
+  "section": "airframe",
+  "applicability": "applies",
+  "reason": "The logbooks record this check at each annual from 2013 to 2025. It covers Bendix ignition switches unless they carry a four-digit date code or a white dot by the Bendix logo. The logs do not give the switch part number.",
+  "summary": "The ignition switch can fail to ground the magnetos, leaving the propeller live with the switch off. With the engine at idle, turn the key past OFF to its limit: the engine must stop firing. If it keeps running, repair or replace the switch before the next flight. A pilot may do this check.",
+  "quote": "conduct the following checks within the next 100 hours' time in service and each 100 hours thereafter",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Check ignition switch OFF position",
+    "type": "recurring",
+    "hours": 100,
+    "ends_when": "Switch replaced with a type the AD excludes"
+   }
+  ],
+  "sha256": "8bc508b4e01951445eb7489b178a968e1e4cf12b03074a70cad73ac19feac003",
+  "read_on": "2026-12-19"
+ },
+ "2017-16-01": {
+  "section": "airframe",
+  "applicability": "applies",
+  "reason": "The logbooks list an Ameri-King AK-450 series ELT and record this inspection at the 2022, 2023 and 2025 annuals.",
+  "summary": "Ameri-King AK-450 and AK-451 emergency locator transmitters may not work in an accident. Inspect and test the ELT per the manufacturer manual every 12 months. Repair or replace it if it fails.",
+  "quote": "at intervals not to exceed 12 months until the terminating action specified in paragraph (j) of this AD is done",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Inspect and test Ameri-King ELT",
+    "type": "recurring",
+    "months": 12,
+    "ends_when": "The terminating action in paragraph (j) is done"
+   }
+  ],
+  "sha256": "72b561444cdf869a818be87211ede89126f3f0eb481d908844e336f6638d8466",
+  "read_on": "2026-12-19"
  }
 }
