@@ -1684,6 +1684,6 @@ boot().catch((e) => {
     el('view').innerHTML = `<div class="card"><h2>Could not start</h2>
       <p class="note">${esc(e.message)}</p>
       <p class="note">Build the database first:<br>
-      <span class="mono">python -m app.etl --csv-dir scratch --db n38701_analysis.db</span><br>
-      <span class="mono">python -m app.analysis --db n38701_analysis.db</span></p></div>`;
+      <span class="mono">uv run python -m app.etl --csv-dir scratch --db n38701_analysis.db</span><br>
+      <span class="mono">uv run python -m app.analysis --db n38701_analysis.db</span></p></div>`;
 });

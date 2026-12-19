@@ -12,10 +12,10 @@ Every owner write also refreshes a JSON backup next to the database.
 
 The rule behind every status: missing information never looks like compliance.
 
-    python -m app.ads sync      refresh from the FAA
-    python -m app.ads pending   ADs nobody has read yet, with their text files
-    python -m app.ads status    what is due
-    python -m app.ads restore FILE   load a backup into an empty tracker
+    uv run python -m app.ads sync      refresh from the FAA
+    uv run python -m app.ads pending   ADs nobody has read yet, with their text files
+    uv run python -m app.ads status    what is due
+    uv run python -m app.ads restore FILE   load a backup into an empty tracker
 """
 from __future__ import annotations
 

@@ -3,7 +3,7 @@
 Each test builds a small synthetic CGR-30P export, so they run in well under a
 second and do not need the 600 MB database.
 
-    python -m unittest discover -s tests -v
+    uv run python -m unittest discover -s tests -v
 """
 import os
 import sqlite3

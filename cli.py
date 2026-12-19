@@ -73,7 +73,7 @@ def run():
         import os
         import uvicorn
         if not os.path.exists(args.db):
-            raise SystemExit(f"{args.db} not found - run `python cli.py --build` first")
+            raise SystemExit(f"{args.db} not found - run `uv run python cli.py --build` first")
         os.environ["N38701_DB"] = os.path.abspath(args.db)
         logger.info(f"Dashboard on http://127.0.0.1:{args.port}")
         uvicorn.run("app.api:app", host="127.0.0.1", port=args.port)

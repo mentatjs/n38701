@@ -6,11 +6,12 @@ A dashboard over the Electronics International CGR-30P recordings from N38701
 303 exports, 1.8 million samples, February 2023 to August 2025.
 
 ```bash
-python cli.py --build      # ingest scratch/*.csv -> n38701_analysis.db  (~2 min)
-python cli.py --serve      # http://127.0.0.1:8701
+uv run python cli.py --build      # ingest scratch/*.csv -> n38701_analysis.db  (~2 min)
+uv run python cli.py --serve      # http://127.0.0.1:8701
 ```
 
-Equivalently, `python -m app.etl && python -m app.analysis && python -m app`.
+[uv](https://docs.astral.sh/uv/) installs Python and the dependencies on first run.
+Equivalently, `uv run python -m app.etl && uv run python -m app.analysis && uv run python -m app`.
 
 ---
 
@@ -136,10 +137,10 @@ copy of every AD in `ad_documents/`, and works out what is due from the tach in
 the engine-monitor headers. **Check FAA for updates** on that page, or:
 
 ```bash
-python -m app.ads sync      # refresh from the FAA
-python -m app.ads pending   # ADs nobody has read yet
-python -m app.ads status    # what needs attention
-python -m app.ads restore n38701_ads_backup.json   # into an empty tracker
+uv run python -m app.ads sync      # refresh from the FAA
+uv run python -m app.ads pending   # ADs nobody has read yet
+uv run python -m app.ads status    # what needs attention
+uv run python -m app.ads restore n38701_ads_backup.json   # into an empty tracker
 ```
 
 It is a tracking aid, not an airworthiness record. Summaries in
@@ -166,7 +167,7 @@ app/
   static/       the dashboard (Plotly.js, no build step)
 cli.py          original loader plus --build / --serve
 services/       original loader, unchanged, still writes n38701.db
-tests/          python -m unittest discover -s tests
+tests/          uv run python -m unittest discover -s tests
 ```
 
 `n38701.db` (the original) is left untouched; the new pipeline writes
@@ -175,8 +176,8 @@ tests/          python -m unittest discover -s tests
 ## Tests
 
 ```bash
-python -m unittest discover -s tests -p 'test_pipeline.py' -v
-python -m unittest tests.test_ads -v
+uv run python -m unittest discover -s tests -p 'test_pipeline.py' -v
+uv run python -m unittest tests.test_ads -v
 ```
 
 58 tests over header parsing, malformed-row handling, sentinel conversion,

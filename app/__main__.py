@@ -1,4 +1,4 @@
-"""`python -m app` - serve the dashboard."""
+"""`uv run python -m app` - serve the dashboard."""
 import argparse
 import os
 
@@ -16,8 +16,8 @@ def main():
     os.environ["N38701_DB"] = os.path.abspath(args.db)
     if not os.path.exists(args.db):
         raise SystemExit(f"{args.db} not found.  Build it first:\n"
-                         f"    python -m app.etl --csv-dir scratch --db {args.db}\n"
-                         f"    python -m app.analysis --db {args.db}")
+                         f"    uv run python -m app.etl --csv-dir scratch --db {args.db}\n"
+                         f"    uv run python -m app.analysis --db {args.db}")
     print(f"N38701 dashboard  ->  http://{args.host}:{args.port}")
     uvicorn.run("app.api:app", host=args.host, port=args.port, reload=args.reload)
 

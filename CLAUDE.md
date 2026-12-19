@@ -8,24 +8,26 @@ Analysis and dashboard for Electronics International CGR-30P engine-monitor
 recordings from **N38701**, a Piper PA-28R-201T Turbo Arrow with a Continental
 TSIO-360-FB. 303 CSV exports in `scratch/`, 1.8 M samples, Feb 2023 – Aug 2025.
 
-Use `venv/` (Python 3.11). `README.md` documents the data findings in detail.
+Use `uv` (Python 3.11). `uv run` sets up `.venv` from `uv.lock` by itself; change
+dependencies with `uv add` / `uv remove`, never pip. `README.md` documents the data
+findings in detail.
 
 ## Commands
 
 ```bash
-venv/bin/python cli.py --build            # scratch/*.csv -> n38701_analysis.db (~2 min)
-venv/bin/python cli.py --serve            # http://127.0.0.1:8701
-venv/bin/python -m app.etl --csv-dir scratch --db n38701_analysis.db   # ingest only
-venv/bin/python -m app.analysis --db n38701_analysis.db                # findings only
+uv run python cli.py --build            # scratch/*.csv -> n38701_analysis.db (~2 min)
+uv run python cli.py --serve            # http://127.0.0.1:8701
+uv run python -m app.etl --csv-dir scratch --db n38701_analysis.db   # ingest only
+uv run python -m app.analysis --db n38701_analysis.db                # findings only
 ```
 
 Tests — **always scope to `test_pipeline.py`**:
 
 ```bash
-venv/bin/python -m unittest discover -s tests -p 'test_pipeline.py'
-venv/bin/python -m unittest tests.test_pipeline.TestFindings          # one class
-venv/bin/python -m unittest tests.test_pipeline.TestFindings.test_stuck_probe_is_detected
-venv/bin/python -m unittest tests.test_ads                           # AD tracker
+uv run python -m unittest discover -s tests -p 'test_pipeline.py'
+uv run python -m unittest tests.test_pipeline.TestFindings          # one class
+uv run python -m unittest tests.test_pipeline.TestFindings.test_stuck_probe_is_detected
+uv run python -m unittest tests.test_ads                           # AD tracker
 node --test tests/test_frontend.mjs                                  # dashboard
 ```
 
@@ -74,8 +76,8 @@ is also the more meaningful figure: pooling weights a three-hour flight sixty
 times a three-minute run-up.
 
 **Changing `params.py` requires a rebuild.** Limits and gates are read by
-`analysis.py`, so edit then re-run `python -m app.analysis` (limits only) or
-`cli.py --build` (if `PLAUSIBLE`, `FAULT_CODES` or the channel list changed).
+`analysis.py`, so edit then re-run `uv run python -m app.analysis` (limits only) or
+`uv run python cli.py --build` (if `PLAUSIBLE`, `FAULT_CODES` or the channel list changed).
 
 ### Two parallel pipelines — do not conflate them
 
@@ -110,7 +112,7 @@ inconsistent, so search by model and use make only as a cross-check.
 reference hours plus tach since the reference date. Negative tach values are
 valid: they come from airframe totals logged before this tach.
 
-**Reading a new AD** (when the owner asks): `python -m app.ads pending` lists them.
+**Reading a new AD** (when the owner asks): `uv run python -m app.ads pending` lists them.
 Read the document in `ad_documents/`, not just the `.txt`: serial tables and
 formulas are often images. Add an entry to `ad_reviews.json` in the existing
 shape, with the `sha256` of the document file (the `ad` table has it) and a

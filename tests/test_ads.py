@@ -1,6 +1,6 @@
 """AD tracker tests.  No network and no real tracker database.
 
-    python -m unittest tests.test_ads
+    uv run python -m unittest tests.test_ads
 """
 import json
 import os

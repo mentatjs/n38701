@@ -11,7 +11,7 @@ Three kinds of finding are produced:
   recording       gaps in the log, missing flight numbers, Hobbs/Tach steps
 
 Usage:
-    python -m app.analysis --db n38701_analysis.db
+    uv run python -m app.analysis --db n38701_analysis.db
 """
 from __future__ import annotations
 

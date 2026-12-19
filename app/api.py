@@ -5,7 +5,7 @@ Every endpoint reads the analysis database built by ``app.etl`` and
 touches the 1.8 M-row `samples` table is the per-flight series read, and that
 one is index-backed and decimated before it leaves the process.
 
-    python -m app            # serve on http://127.0.0.1:8701
+    uv run python -m app            # serve on http://127.0.0.1:8701
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ app.include_router(ads_router)
 
 def db():
     if not os.path.exists(DB):
-        raise HTTPException(503, f"{DB} not found - run `python -m app.etl` first")
+        raise HTTPException(503, f"{DB} not found - run `uv run python -m app.etl` first")
     conn = sqlite3.connect(DB, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     return conn

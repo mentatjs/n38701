@@ -18,7 +18,7 @@ Differences from the original loader:
   * Indices are created, so a per-flight query no longer scans the whole table.
 
 Usage:
-    python -m app.etl --csv-dir scratch --db n38701_analysis.db
+    uv run python -m app.etl --csv-dir scratch --db n38701_analysis.db
 """
 from __future__ import annotations
 
