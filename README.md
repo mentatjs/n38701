@@ -24,6 +24,7 @@ Equivalently, `python -m app.etl && python -m app.analysis && python -m app`.
 | **Trends** | One summary metric per recording over two and a half years, plus peak temperature per cylinder — where a cylinder drifting away from its neighbours shows up. |
 | **Fleet analysis** | The same statistics and scatter, across every recording at once: pooled channel statistics, where each recording *sat* rather than what it peaked at, any two channels over all 1.8 M samples, and one point per recording. |
 | **Discrepancies** | Every finding across every recording, filterable by severity, category, channel and type. |
+| **ADs** | Airworthiness directives for the engine, propeller and airframe: what each requires, whether it applies, when it was last complied with and when it is next due. |
 | **Data quality** | What the recorder and the ingest could *not* give you. Read this before trusting anything else. |
 
 ### Charting
@@ -128,6 +129,28 @@ oil pressure at idle is normal and the same reading in cruise is not; without
 a regime the oil-pressure and volts checks alone produced about 1 600
 meaningless findings.
 
+## Airworthiness directives
+
+The **ADs** page searches the FAA's Dynamic Regulatory System by model, stores a
+copy of every AD in `ad_documents/`, and works out what is due from the tach in
+the engine-monitor headers. **Check FAA for updates** on that page, or:
+
+```bash
+python -m app.ads sync      # refresh from the FAA
+python -m app.ads pending   # ADs nobody has read yet
+python -m app.ads status    # what needs attention
+python -m app.ads restore n38701_ads_backup.json   # into an empty tracker
+```
+
+It is a tracking aid, not an airworthiness record. Summaries in
+`app/ad_reviews.json` were read by Claude from the FAA text, each with a quote
+to check it against, and stay "not confirmed" until someone signs them off.
+An AD with no compliance record never shows as OK.
+
+Compliance records live in `n38701_ads.db`, separate from the analysis database
+so that `--build` cannot delete them. Every change also rewrites
+`n38701_ads_backup.json`; keep a copy of that file somewhere safe.
+
 ## Layout
 
 ```
@@ -136,6 +159,10 @@ app/
   etl.py        CSV -> typed, indexed SQLite
   analysis.py   per-flight summaries; limit, sensor and record-keeping findings
   api.py        FastAPI endpoints + server-side decimation
+  ads.py        AD tracker: storage, FAA sync, due dates
+  ads_faa.py    client for the FAA site, text extraction
+  ads_api.py    AD tracker endpoints (the only ones that write)
+  ad_reviews.json  what each AD requires, as read from the FAA text
   static/       the dashboard (Plotly.js, no build step)
 cli.py          original loader plus --build / --serve
 services/       original loader, unchanged, still writes n38701.db
@@ -149,6 +176,7 @@ tests/          python -m unittest discover -s tests
 
 ```bash
 python -m unittest discover -s tests -p 'test_pipeline.py' -v
+python -m unittest tests.test_ads -v
 ```
 
 58 tests over header parsing, malformed-row handling, sentinel conversion,

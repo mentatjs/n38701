@@ -138,6 +138,9 @@ const ROUTES = [
     [/^\/trends$/, viewTrends, 'trends'],
     [/^\/fleet$/, viewFleet, 'fleet'],
     [/^\/events$/, viewEvents, 'events'],
+    [/^\/ads$/, viewAds, 'ads'],
+    [/^\/ads\/([^/]+)$/, viewAd, 'ads'],
+    [/^\/ads-setup$/, viewAdSetup, 'ads'],
     [/^\/quality$/, viewQuality, 'quality'],
 ];
 
@@ -164,12 +167,13 @@ async function route() {
 
 /* ------------------------------------------------------------- dashboard */
 async function viewDashboard(root) {
-    const d = await api('/api/overview');
+    const [d, ads] = await Promise.all([api('/api/overview'), adBanner()]);
     const k = d.kpis;
     const worstFleet = d.fleet_events.filter((e) => e.severity === 'warning').length;
 
     root.innerHTML = `
       <div class="stack">
+        ${ads}
         <div class="tiles">
           ${tile('Recordings', n0(k.flights), '', `${n0(k.airborne)} flights, ${n0(k.ground_only)} ground only`)}
           ${tile('Engine time logged', n1(k.engine_hours), 'h', `Hobbs ${n1(k.hobbs_span[0])} → ${n1(k.hobbs_span[1])}`)}

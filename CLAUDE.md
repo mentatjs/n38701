@@ -25,6 +25,7 @@ Tests — **always scope to `test_pipeline.py`**:
 venv/bin/python -m unittest discover -s tests -p 'test_pipeline.py'
 venv/bin/python -m unittest tests.test_pipeline.TestFindings          # one class
 venv/bin/python -m unittest tests.test_pipeline.TestFindings.test_stuck_probe_is_detected
+venv/bin/python -m unittest tests.test_ads                           # AD tracker
 node --test tests/test_frontend.mjs                                  # dashboard
 ```
 
@@ -86,6 +87,37 @@ times a three-minute run-up.
 The original is left working and untouched deliberately. New work goes in `app/`.
 Both databases are gitignored, as is `app/static/vendor/plotly.min.js` (re-fetch
 command is in `.gitignore`).
+
+## AD tracker (`app/ads*.py`, `app/static/ads.js`)
+
+Separate from the engine pipeline: own database (`n38701_ads.db`, because
+`etl.build` deletes the analysis one), own routes under `/api/ads`, and the only
+write endpoints in the app. There is no login; add one before hosting it.
+
+Three kinds of data stay apart: **FAA facts** (`ad`, `ad_component`, rewritten by
+sync), **readings** (`app/ad_reviews.json`, versioned) and **owner records**
+(`compliance`, `track`, `component`, `setting`, `extra_search`). Sync must never
+write an owner table, apart from `last_sync`.
+
+**Missing information never looks like compliance.** No record, no tach at last
+compliance, or an unread AD must never evaluate to `ok`.
+
+**FAA search traps** (`ads_faa.py`): make and model match exactly and a near miss
+returns zero results with HTTP 200; results are 25 per page; make names are
+inconsistent, so search by model and use make only as a cross-check.
+
+**Hours** are all held as tach. Time in service for each component is its
+reference hours plus tach since the reference date. Negative tach values are
+valid: they come from airframe totals logged before this tach.
+
+**Reading a new AD** (when the owner asks): `python -m app.ads pending` lists them.
+Read the document in `ad_documents/`, not just the `.txt`: serial tables and
+formulas are often images. Add an entry to `ad_reviews.json` in the existing
+shape, with the `sha256` of the document file (the `ad` table has it) and a
+`quote` that appears word for word in the AD. Judge applicability against the
+serial numbers in the `component` table; use `check`, not a guess, when it turns
+on an installed part or a service bulletin list. A changed document makes the AD
+unread again.
 
 ## Domain rules that are not obvious from the code
 

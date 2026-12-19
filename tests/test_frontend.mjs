@@ -141,3 +141,22 @@ test('rescale keeps shape: z-score is mean 0 sd 1, min-max lands in 0..1', () =>
     assert.deepEqual(rescale([5, 5, 5], 'z').out, [0, 0, 0]);
     assert.deepEqual(rescale([null, null], 'z').out, [null, null]);
 });
+
+const ADS = fs.readFileSync(path.join(ROOT, 'app/static/ads.js'), 'utf8');
+
+test('AD next-due text escapes messages and shows overdue hours and days', () => {
+    const esc = (s) => String(s ?? '').replace(/</g, '&lt;');
+    const { adNextDue, adRecurring } = new Function('esc', `${ADS}; return { adNextDue, adRecurring };`)(esc);
+    const due = adNextDue({ due_date: '2026-01-01', days_left: -3, due_tach: 1700, hours_left: 12.5 });
+    assert.match(due, /3 days ago/);
+    assert.match(due, /12\.5 h left/);
+    assert.ok(!adNextDue({ status: 'no_record', message: '<img>' }).includes('<img>'));
+    assert.equal(adRecurring({ type: 'recurring', hours: 2000, months: 84 }), 'Every 2,000 h or 7 years');
+    assert.equal(adRecurring({ type: 'recurring', months: 12 }), 'Every 12 months');
+});
+
+test('every AD status the server can send has a label', () => {
+    const py = fs.readFileSync(path.join(ROOT, 'app/ads.py'), 'utf8');
+    const rank = py.slice(py.indexOf('RANK = {'), py.indexOf('ALERTING'));
+    for (const [, s] of rank.matchAll(/"([a-z_]+)":/g)) assert.ok(ADS.includes(`    ${s}:`), s);
+});

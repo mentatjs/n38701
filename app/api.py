@@ -20,6 +20,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
+from app.ads_api import router as ads_router
 from app.params import (BY_KEY, FAULT_CODES, GATES, GROUPS, LIMITS, PARAMS,
                         DEFAULT_SERIES)
 
@@ -27,6 +28,7 @@ DB = os.environ.get("N38701_DB", "n38701_analysis.db")
 STATIC = os.path.join(os.path.dirname(__file__), "static")
 
 app = FastAPI(title="N38701 Engine Monitor", version="1.0")
+app.include_router(ads_router)
 
 
 def db():

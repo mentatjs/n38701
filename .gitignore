@@ -216,3 +216,10 @@ n38701_analysis.db
 #   curl -o app/static/vendor/plotly.min.js \
 #     https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly.min.js
 app/static/vendor/plotly.min.js
+
+# AD tracker. The database and the FAA documents stay local; the documents can be
+# fetched again, the compliance records cannot. n38701_ads_backup.json is left
+# visible on purpose so it can be committed or copied somewhere safe.
+n38701_ads.db
+n38701_ads.db-journal
+ad_documents/

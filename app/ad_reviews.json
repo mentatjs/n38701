@@ -1,0 +1,861 @@
+{
+ "2024-14-03": {
+  "section": "airframe",
+  "applicability": "check",
+  "reason": "Only if a Garmin GFC 500 autopilot with the GSA 28 pitch trim servo is installed.",
+  "summary": "Autopilot software can mishandle a pitch servo failure and run the pitch trim away. Update the GFC 500 software to a later version.",
+  "quote": "Within 12 months after the effective date of this AD, update the Garmin GFC 500 Autopilot System software",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Update GFC 500 software",
+    "type": "one_time",
+    "deadline": "Within 12 months after 2024-08-20"
+   }
+  ],
+  "sha256": "f866706cd79cb9e94ca229c2d21b2a8b2fb836577ad399467792ff1fe61350e2",
+  "read_on": "2026-12-19"
+ },
+ "2022-03-15": {
+  "section": "airframe",
+  "applicability": "check",
+  "reason": "Only if a Garmin G3X Touch or GI 275 is connected through a GEA 24 to resistive fuel probes.",
+  "summary": "Fuel quantity can be shown incorrectly with this Garmin installation. Modify the fuel probe interface per Garmin Service Bulletin 2134 or 2135.",
+  "quote": "Within 100 hours time-in-service after the effective date of this AD or within 12 months after the effective date of this AD, whichever occurs first, modify the fuel probe interface",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Modify fuel probe interface",
+    "type": "one_time",
+    "deadline": "Within 100 h or 12 months after 2022-03-21, whichever is first"
+   }
+  ],
+  "sha256": "27c5f228011832a02069a7474a61b5269eadac764c737a8b34536bc585b6d25c",
+  "read_on": "2026-12-19"
+ },
+ "2020-26-16": {
+  "section": "airframe",
+  "applicability": "applies",
+  "reason": "Covers all PA-28R-201T serial numbers once the airplane has 5,000 h. This airframe had 7,778.4 h on 2026-03-11.",
+  "summary": "Fatigue cracks in the lower main wing spar cap can separate the wing. Count the 100-hour inspections in the logs and calculate factored service hours: (N x 100) + (T - N x 100) / 17. Recalculate after every annual and 100-hour inspection. At 5,000 factored hours, or if the spar history is unknown, an eddy current inspection of the lower spar cap bolt holes is due within 100 h, with new bolts and a report to the FAA.",
+  "quote": "Thereafter, after each annual inspection and 100-hour inspection, recalculate/update the factored service hours for each main wing spar",
+  "tasks": [
+   {
+    "key": "recalculate",
+    "title": "Recalculate factored spar hours",
+    "type": "recurring",
+    "months": 12,
+    "note": "Due after each annual or 100-hour inspection; tracked here as every 12 months."
+   },
+   {
+    "key": "eddy_current",
+    "title": "Eddy current inspection of spar cap bolt holes",
+    "type": "spar",
+    "deadline": "Within 100 h of reaching 5,000 factored hours"
+   }
+  ],
+  "sha256": "4c16d70b504baeac24c9219b3c1ddb2aa00eef7fe898be7c0c5622bb8dd18b79",
+  "read_on": "2026-12-19"
+ },
+ "2018-07-03": {
+  "section": "airframe",
+  "applicability": "applies",
+  "reason": "Serial range 28R-7703001 through 28R-7803374 includes 28R-7703260.",
+  "summary": "Left and right fuel selector cover placards may be swapped, which could lead to fuel mismanagement. Check the placards; if wrong, fit temporary ones before flight and permanent ones within 100 h. A pilot may do the check.",
+  "quote": "If the fuel selector placards are properly installed, no further action is required.",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Check fuel selector placards",
+    "type": "one_time",
+    "deadline": "Before further flight after 2018-04-20"
+   }
+  ],
+  "sha256": "95c5247a8fe12cffc3b799aa59077ae42433bc0289eee1e45cf9543c059927e5",
+  "read_on": "2026-12-19"
+ },
+ "2013-02-13": {
+  "section": "airframe",
+  "applicability": "applies",
+  "reason": "Covers all PA-28R-201T serial numbers.",
+  "summary": "Corroded or frayed stabilator control cables can fail and cost pitch control. Inspect the stabilator control system per Piper Service Bulletin 1245A, then repeat. Replace damaged parts before flight.",
+  "quote": "repetitively thereafter at intervals not to exceed 2,000 hours time-in-service or 7 years, whichever occurs first",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Inspect stabilator control system",
+    "type": "recurring",
+    "hours": 2000,
+    "months": 84
+   }
+  ],
+  "sha256": "cf4164d57e891c90ce13436f92f2c84edaafd059b3c8670ea435f671cd9e32ba",
+  "read_on": "2026-12-19"
+ },
+ "2010-15-10": {
+  "section": "airframe",
+  "applicability": "applies",
+  "reason": "Serial range 28R-7703001 through 28R-7803374 includes 28R-7703260.",
+  "summary": "Control wheel shafts may be assembled incorrectly and could separate, losing pitch and roll control. Inspect both control columns per Piper Service Bulletin 1197A or 1197B and replace a wrong shaft before flight.",
+  "quote": "Inspect the pilot and copilot control wheel columns for correct control wheel shaft installation.",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Inspect control wheel shafts",
+    "type": "one_time",
+    "deadline": "Within 100 h or 12 months after 2010-08-31, whichever is first"
+   }
+  ],
+  "sha256": "61394f59ff418fde245470fdeaffe91be35a74cb1d80e126039107aaef5d3add",
+  "read_on": "2026-12-19"
+ },
+ "2006-03-08": {
+  "section": "airframe",
+  "applicability": "check",
+  "reason": "Only if an Aero Advantage ADV200 series vacuum pump (ADV211CC or ADV212CW) is installed.",
+  "summary": "These vacuum pumps can fail and take the gyro instruments with them. Remove the pump and install a different approved one.",
+  "quote": "Remove from service any Areo Advantage ADV200 series (P/Ns ADV211CC and ADV212CW) vacuum pump.",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Replace ADV200 vacuum pump",
+    "type": "one_time",
+    "deadline": "Within 100 h or 12 months after 2006-03-10, whichever is first"
+   }
+  ],
+  "sha256": "afb93197ba8601823bd0df8afb97f405462408dc25843fdc4298aa3fd66d6872",
+  "read_on": "2026-12-19"
+ },
+ "2005-01-19": {
+  "section": "airframe",
+  "applicability": "check",
+  "reason": "Only if a Garmin GTX 33 or GTX 330 series transponder has software 3.00, 3.01, 3.02, 3.04 or 3.05.",
+  "summary": "Transponder replies can be inaccurate, so other aircraft may not see this one at some ranges. Upgrade to software 3.06 or later; version 3.03 is also acceptable.",
+  "quote": "If version 3.03 is already installed, no further action is required.",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Upgrade GTX 330 software",
+    "type": "one_time",
+    "deadline": "Within 180 days after 2005-02-23"
+   }
+  ],
+  "sha256": "ebceaed478eb1c0c84226c633f6556ae98a1800d9974cecb44f758986994b74f",
+  "read_on": "2026-12-19"
+ },
+ "2001-23-17": {
+  "section": "airframe",
+  "applicability": "check",
+  "reason": "Only if an affected Garmin GNS 430 is installed.",
+  "summary": "Deviation and flag outputs can be wrong. Modify the unit per Garmin Service Bulletin 9905.",
+  "quote": "Modify the affected GNS 430 unit to incorporate circuitry changes to the deviation and flag outputs.",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Modify GNS 430",
+    "type": "one_time",
+    "deadline": "Within 6 months after 2001-12-28"
+   }
+  ],
+  "sha256": "7a0674beac10746bce08a514ac4e5a9a80929b514fd5c72fd3fa5794d7800bc5",
+  "read_on": "2026-12-19"
+ },
+ "98-21-21 R1": {
+  "section": "airframe",
+  "applicability": "check",
+  "reason": "Only if Bob Fields electric inflatable door seals are installed.",
+  "summary": "The electric door seal inflation system must be disabled: disconnect pump power, placard it inoperative, and put a copy of the AD in the flight manual limitations.",
+  "quote": "deactivate the electric door seal inflation system",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Deactivate electric door seals",
+    "type": "one_time",
+    "deadline": "Before further flight after 1998-10-30"
+   }
+  ],
+  "sha256": "b1384b5750bb008228752f7f7cd85d84af9c27e2eec6e8827d839614c1551358",
+  "read_on": "2026-12-19"
+ },
+ "99-05-09": {
+  "section": "airframe",
+  "applicability": "check",
+  "reason": "The serial range includes this airplane, but only a Purolator/Facet 638873 filter made January 1997 to September 1998 is affected. It also bars installing one later.",
+  "summary": "Pieces of this induction air filter can break off into the engine. Replace any filter in the affected batch. An owner may check the records for it.",
+  "quote": "Was manufactured anytime from January 1997 through September 1998",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Check for and replace Purolator/Facet air filter",
+    "type": "one_time",
+    "deadline": "Within 25 h after 1999-03-19"
+   }
+  ],
+  "sha256": "0c7c1f44695da39275a757e6aa180d30d89a7f36be6cdd140f0c4d903a303786",
+  "read_on": "2026-12-19"
+ },
+ "97-01-01 R1": {
+  "section": "airframe",
+  "applicability": "not_applicable",
+  "reason": "For the PA-28R-201T this covers 28R-7703001 through 28R-7703239. This airplane is 28R-7703260.",
+  "summary": "Main gear sidebrace studs can crack and let the gear collapse. Affected airplanes inspect every 500 h until the larger P/N 78717-02 stud is fitted.",
+  "quote": "PA-28R-201T 28R-7703001 through 28R-7703239",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Inspect main gear sidebrace studs",
+    "type": "recurring",
+    "hours": 500,
+    "ends_when": "P/N 78717-02 studs fitted on both sides"
+   }
+  ],
+  "sha256": "87ed2356e812f65d88cfb32ad728cc28a6e6012f32d8084eb097c75551722c52",
+  "read_on": "2026-12-19"
+ },
+ "96-10-03": {
+  "section": "airframe",
+  "applicability": "applies",
+  "reason": "Serial range 28R-7703001 through 28R-7803374 includes 28R-7703260.",
+  "summary": "The flap handle attach bolt can fail and the flaps suddenly retract. Enlarge the cable attach hole, fit a bushing and a new clevis bolt per Piper Service Bulletin 965.",
+  "quote": "Required upon the accumulation of 2,000 hours time-in-service (TIS) or within the next 100 hours TIS after the effective date of this AD, whichever occurs later",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Replace flap handle attach bolt",
+    "type": "one_time",
+    "deadline": "At 2,000 h or within 100 h after 1996-06-14, whichever is later"
+   }
+  ],
+  "sha256": "a386e502eb5cdd0e4fbbce1f40ae2cacee867bfd07266151834d5870623c6b42",
+  "read_on": "2026-12-19"
+ },
+ "94-14-14": {
+  "section": "airframe",
+  "applicability": "applies",
+  "reason": "Serial range 28R-7703001 through 28R-7803373 includes 28R-7703260.",
+  "summary": "The nose gear can collapse. Install Piper nose gear modification kit 764-377.",
+  "quote": "Incorporate Nose Landing Gear Modification Kit, Piper part number (P/N) 764- 377",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Install nose gear modification kit",
+    "type": "one_time",
+    "deadline": "Within 100 h after 1994-08-19"
+   }
+  ],
+  "sha256": "e0b9f3da1010c4d881fb0998954929cb820e6cd742ce65eeaa2e562e76ebf1ff",
+  "read_on": "2026-12-19"
+ },
+ "87-08-08 R3": {
+  "section": "airframe",
+  "applicability": "not_applicable",
+  "reason": "This revision cancels the AD. The FAA still lists it as Current because the rescission itself is in effect.",
+  "summary": "Rescinds the 1987 wing spar inspection AD and all its revisions. Nothing to do. Wing spar requirements now come from AD 2020-26-16.",
+  "quote": "This amendment rescinds Airworthiness Directive (AD) 87-08-08",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "None: AD rescinded",
+    "type": "one_time",
+    "deadline": "None"
+   }
+  ],
+  "sha256": "0e18f1e00316badb00c267d85bffa6bc7291877592be3933ad8327b6cd26ab17",
+  "read_on": "2026-12-19"
+ },
+ "86-17-01": {
+  "section": "airframe",
+  "applicability": "applies",
+  "reason": "Serial range 28R-7703001 through 28R-7803373 includes 28R-7703260.",
+  "summary": "Ammeter terminal posts can short, causing smoke and loss of electrical power. Replace the ammeter using Piper kit 765-186 per Service Bulletin 811A.",
+  "quote": "replace the ammeter(s) with Ammeter Replacement Kit(s), Piper Part No. 765-186",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Replace ammeter",
+    "type": "one_time",
+    "deadline": "Within 50 h after 1986-08-21"
+   }
+  ],
+  "sha256": "5866d795c1ca82bf8787a7238fa6770c0e92906c2001a4d090d68f5ccd788ce1",
+  "read_on": "2026-12-19"
+ },
+ "82-06-11 R1": {
+  "section": "airframe",
+  "applicability": "applies",
+  "reason": "Part I (inspection and rigging) covers 28R-7703001 through 28R-7803373, which includes 28R-7703260. Part II does not list the PA-28R-201T.",
+  "summary": "The nose gear can retract unexpectedly. Inspect and rig it per Piper Service Bulletin 724A, using dye penetrant to look for cracks.",
+  "quote": "inspect, rig and modify the nose landing gear in accordance with Piper Service Bulletin No. 724A",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Inspect and rig nose gear",
+    "type": "one_time",
+    "deadline": "Within 100 h after 1982-06-16"
+   }
+  ],
+  "sha256": "a5f524206bbc37b4e892f5a9df1a8c8931e8675dfa7fce9419dc3e48d53dfb05",
+  "read_on": "2026-12-19"
+ },
+ "80-14-03": {
+  "section": "airframe",
+  "applicability": "not_applicable",
+  "reason": "For the PA-28R-201T this covers 28R-7803001 through 28R-7803373. This airplane is 28R-7703260.",
+  "summary": "The radio muting relay can disrupt communication. Affected airplanes disconnect it, then modify the installation.",
+  "quote": "Turbo Arrow III28R-7803001 through 28R-7803373",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Modify radio muting relay",
+    "type": "one_time",
+    "deadline": "Within 10 h and 100 h after 1980-07-01"
+   }
+  ],
+  "sha256": "fdcf234b67ef3f095868b4f576d94e295fa224911876217287058dc43d143689",
+  "read_on": "2026-12-19"
+ },
+ "79-26-05": {
+  "section": "airframe",
+  "applicability": "check",
+  "reason": "Only if Aircraft Metal Products hose P/N 762506 is installed. PA-28s are named as likely.",
+  "summary": "These oil and fuel hoses can leak and cause a fire or oil loss. Inspect for leaks, abrasion, twist and contact with other parts, and replace as needed.",
+  "quote": "Applies to all general aviation airplanes with Aircraft Metal Products oil and fuel system hoses P/N 762506 installed.",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Inspect oil and fuel hoses",
+    "type": "one_time",
+    "deadline": "Within 10 h after 1980-01-03"
+   }
+  ],
+  "sha256": "6729d880279f4d524b71a3035dc35024dcae90e2e7301c46e67ae8dae17b35ad",
+  "read_on": "2026-12-19"
+ },
+ "79-22-02": {
+  "section": "airframe",
+  "applicability": "not_applicable",
+  "reason": "For the PA-28R-201T this covers 28R-7703309 through 28R-7803373. This airplane is 28R-7703260.",
+  "summary": "Fuel tank vents can leak. Affected airplanes have the vent system modified with a Piper kit.",
+  "quote": "Model PA-28R-201T, serial numbers 28R-7703309 through 28R-7803373",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Modify fuel tank vents",
+    "type": "one_time",
+    "deadline": "Within 50 h after 1979-10-26"
+   }
+  ],
+  "sha256": "871a075071c46a38c06498d2be0239f71ce7979475e1039d950992f059fe2bca",
+  "read_on": "2026-12-19"
+ },
+ "79-13-03": {
+  "section": "airframe",
+  "applicability": "not_applicable",
+  "reason": "For the PA-28R-201T this covers 28R-7803185 through 28R-7803373. This airplane is 28R-7703260.",
+  "summary": "Fuel line fittings can leak. Affected airplanes check before each flight until the fittings are torqued and measured.",
+  "quote": "PA-28R-201T, S/N 28R-7803185 through 28R-7803373",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Check and re-torque fuel fittings",
+    "type": "one_time",
+    "deadline": "Within 100 h after 1979-06-08"
+   }
+  ],
+  "sha256": "6d294ecc37b7131b1883ac8f29535e9e0ea63268e56cbdc226a58e4290f4bb79",
+  "read_on": "2026-12-19"
+ },
+ "79-02-05": {
+  "section": "airframe",
+  "applicability": "not_applicable",
+  "reason": "For the PA-28R-201T the listed serials start at 28R-7803002. This airplane is 28R-7703260.",
+  "summary": "The fuel gascolator may be installed backwards and interrupt fuel flow. Affected airplanes check it and correct it.",
+  "quote": "28R-201T, serial numbers 28R-7803002 through 28R-7803294",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Check gascolator orientation",
+    "type": "one_time",
+    "deadline": "Within 25 h after 1979-01-29"
+   }
+  ],
+  "sha256": "4b69ae5ae8857086ec98c7885f73525135217d7d809a3e084d54a3828a57381e",
+  "read_on": "2026-12-19"
+ },
+ "78-25-03": {
+  "section": "airframe",
+  "applicability": "check",
+  "reason": "Only if a Deutsch hose P/N 94B0100004F0160 or 94F0100004F0166 tagged 4Q77 or 1Q78 is installed. The PA-28R-201T is named as a known user.",
+  "summary": "Certain Deutsch hydraulic and manifold pressure hoses are defective. Replace them and check the system for contamination.",
+  "quote": "If the hose assemblies as in A above are not installed no further action is required by this (AD).",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Check for Deutsch hoses dated 4Q77 or 1Q78",
+    "type": "one_time",
+    "deadline": "Within 10 h after 1979-01-15"
+   }
+  ],
+  "sha256": "df31917181b31e49c9ef31f335d016d8f4173b06e4b95da37a3aef23a4c01438",
+  "read_on": "2026-12-19"
+ },
+ "77-23-03": {
+  "section": "airframe",
+  "applicability": "not_applicable",
+  "reason": "For the PA-28R-201T this covers 28R-7703001 through 28R-7703043. This airplane is 28R-7703260.",
+  "summary": "An engine control rod end can bind in the cold and cause a power loss. Affected airplanes check and replace it.",
+  "quote": "Model PA-28R-201T serial numbers 28R-7703001 through 28R-7703043",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Check control rod end",
+    "type": "one_time",
+    "deadline": "Within 25 h after 1977-11-14"
+   }
+  ],
+  "sha256": "cdcc126c44b1f596cd611f67740e53825126b990b1c2b436f24a2148ed6c8a42",
+  "read_on": "2026-12-19"
+ },
+ "2023-17-04": {
+  "section": "engine",
+  "applicability": "check",
+  "reason": "Only if an F&M or Stratus oil filter adapter is installed.",
+  "summary": "The adapter fiber gasket can fail and the engine loses its oil. Replace it with a copper or PTFE/stainless gasket. Fiber gaskets may not be installed again.",
+  "quote": "remove any F&M or Stratus oil filter adapter fiber gasket from service and replace it",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Replace oil filter adapter gasket",
+    "type": "one_time",
+    "deadline": "Within 50 h or next oil change after 2023-10-26, whichever is first"
+   }
+  ],
+  "sha256": "a05ad7ddd3e046721ab24714200024503c5b55348dcf846705052e23bfdd5463",
+  "read_on": "2026-12-19"
+ },
+ "2023-09-09": {
+  "section": "engine",
+  "applicability": "check",
+  "reason": "The TSIO-360-FB and PA-28R-201T are both listed, but it applies only if the tailpipe V-band coupling is the spot-welded, multi-segment type. Check the coupling.",
+  "summary": "A failed exhaust V-band coupling can drop the tailpipe and let exhaust start an in-flight fire. Inspect the coupling at least every 12 months, and replace it before it reaches 500 h. A new coupling restarts the 500 h life but does not end the inspections.",
+  "quote": "Removing the v-band coupling from service and installing a new v-band coupling does not terminate the requirement to do these repetitive inspections.",
+  "tasks": [
+   {
+    "key": "inspect",
+    "title": "Inspect V-band coupling",
+    "type": "recurring",
+    "months": 12
+   },
+   {
+    "key": "replace",
+    "title": "Replace V-band coupling",
+    "type": "recurring",
+    "hours": 500,
+    "part_life": true,
+    "note": "Life of the part: log the installation, with any hours already on the coupling."
+   }
+  ],
+  "sha256": "997977efdc7b107b80b8c671fa183b6a4663043757ebe486ca33d169bc08269f",
+  "read_on": "2026-12-19"
+ },
+ "2023-05-16": {
+  "section": "engine",
+  "applicability": "check",
+  "reason": "The TSIO-360-FB is listed. It applies only if the crankshaft serial is in Appendix 1 or 2 of Continental bulletin MSB23-01A.",
+  "summary": "Crankshaft counterweight retaining rings may be installed wrong, causing sudden engine failure. Inspect affected crankshaft assemblies per MSB23-01A before flight.",
+  "quote": "Crankshaft assembly that was repaired or installed on or after June 1, 2021",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Check crankshaft serial, inspect counterweights",
+    "type": "one_time",
+    "deadline": "Before further flight after 2023-03-15"
+   }
+  ],
+  "sha256": "0e2f586d3223626caf6779c2398314d7a904c13245035abf0196ee3f084775d5",
+  "read_on": "2026-12-19"
+ },
+ "2012-03-06": {
+  "section": "engine",
+  "applicability": "check",
+  "reason": "Only if an AVStar fuel servo diaphragm P/N AV2541801 or AV2541803 from an affected lot was installed after 2010-05-20.",
+  "summary": "A bad fuel servo diaphragm can stop the engine. Remove any affected fuel servo from service.",
+  "quote": "determine if an AFS fuel servo diaphragm P/N AV2541801 or P/N AV2541803, from an affected production lot was installed",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Check fuel servo diaphragm",
+    "type": "one_time",
+    "deadline": "Within 5 h after 2012-02-24"
+   }
+  ],
+  "sha256": "bc6bbe7c0e567432de4da712aeed2a83fcbe139d13940bfd5a78244650098a9d",
+  "read_on": "2026-12-19"
+ },
+ "2011-26-07": {
+  "section": "engine",
+  "applicability": "check",
+  "reason": "Only if a Slick 6314, 6324 or 6364 magneto with serial 99110001 through 99129999 is installed.",
+  "summary": "The magneto impulse coupling stop pin can work into the engine gears. Replace an affected magneto.",
+  "quote": "Replace any magneto that has an S/N of 99110001 through 99129999, inclusive",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Check magneto serial numbers",
+    "type": "one_time",
+    "deadline": "Within 10 h after 2012-01-24"
+   }
+  ],
+  "sha256": "2f3c9f8e4a26fedbf61800918d0b4b725791d1174943507455a6cd6b8cdeb7b8",
+  "read_on": "2026-12-19"
+ },
+ "2010-11-04": {
+  "section": "engine",
+  "applicability": "check",
+  "reason": "Excluded if the engine was built or rebuilt before 2009-06-19 and no hydraulic lifter has been replaced since. It had 236.7 h since overhaul in March 2026, so check the overhaul records.",
+  "summary": "Hydraulic lifters P/N 657913, 657915 and 657916 wear rapidly and cause power loss. Replace any that are installed.",
+  "quote": "you have not had any hydraulic lifters replaced after June 19, 2009, no action is required",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Check hydraulic lifter part numbers",
+    "type": "one_time",
+    "deadline": "Before further flight after 2010-06-16"
+   }
+  ],
+  "sha256": "0388c2aaa3b944f0c27909cf64585fcba403388412abdf0ceacfaca784a9f61d",
+  "read_on": "2026-12-19"
+ },
+ "2010-07-08": {
+  "section": "engine",
+  "applicability": "check",
+  "reason": "Only if a Kelly Aerospace rebuilt turbocharger with a listed serial number is installed.",
+  "summary": "The turbine wheel in these rebuilt turbochargers can fail. Remove an affected unit until it is overhauled.",
+  "quote": "Remove from service the rebuilt turbochargers listed by P/N in paragraph (c) of this AD",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Check turbocharger serial",
+    "type": "one_time",
+    "deadline": "Within 10 h after 2010-04-19"
+   }
+  ],
+  "sha256": "4958db7ab3f451d76ddc7ee828604f09e044753ce80dadb1b653d446bee01fc7",
+  "read_on": "2026-12-19"
+ },
+ "2000-23-21": {
+  "section": "engine",
+  "applicability": "check",
+  "reason": "Only if the engine or crankshaft serial is listed in TCM bulletin MSB 00-5C (crankshafts made April 1998 to March 2000). Ignore the R in 232820-R when checking the list.",
+  "summary": "Some crankshafts have bad material and can fracture. Core-sample the propeller flange and replace a rejected crankshaft.",
+  "quote": "do the crankshaft material inspection (crankshaft propeller flange core sample)",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Check crankshaft serial, core sample",
+    "type": "one_time",
+    "deadline": "Within 10 h after 2000-12-12"
+   }
+  ],
+  "sha256": "771da018f8008ea4b2e8e2d20aa8af85ef77440f065fa06a2d854f394f2178b0",
+  "read_on": "2026-12-19"
+ },
+ "98-19-02": {
+  "section": "engine",
+  "applicability": "check",
+  "reason": "Only if a Superior piston pin P/N SA629690 shipped August 1994 to June 1996 could have been installed.",
+  "summary": "These piston pins can fail. Find and replace any suspect pin.",
+  "quote": "could not have been installed, no further action is required",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Check for Superior piston pins",
+    "type": "one_time",
+    "deadline": "Within 25 h after 1998-11-09"
+   }
+  ],
+  "sha256": "1b4cfa030c3b86ecb171d0256bbe1f9d8a4ce8972738c46b6d194cee3dc030e8",
+  "read_on": "2026-12-19"
+ },
+ "97-26-17": {
+  "section": "engine",
+  "applicability": "check",
+  "reason": "Covers TSIO-360 engines built by the end of 1980, and rebuilt engines with serials below the cutoff in TCM bulletin CSB96-8. Check 232820-R against that list. The ultrasonic part covers all VAR crankshafts regardless of serial.",
+  "summary": "Crankshafts made by the airmelt process must be replaced with the vacuum-remelt (VAR) type at the next overhaul or crankshaft removal. VAR crankshafts need an ultrasonic inspection every time the crankshaft comes out.",
+  "quote": "at the next and every subsequent crankshaft removal from the engine case or installation of a replacement crankshaft",
+  "tasks": [
+   {
+    "key": "var",
+    "title": "Confirm VAR crankshaft",
+    "type": "one_time",
+    "deadline": "At next overhaul or crankshaft removal after 1998-03-09"
+   },
+   {
+    "key": "ultrasonic",
+    "title": "Ultrasonic crankshaft inspection",
+    "type": "event",
+    "trigger": "Repeat whenever the crankshaft is removed"
+   }
+  ],
+  "sha256": "9baa5fe75d3b2108e171e65c7a760ef42aa019f57f7e48bbab3d0a652090488c",
+  "read_on": "2026-12-19"
+ },
+ "95-21-15": {
+  "section": "engine",
+  "applicability": "not_applicable",
+  "reason": "Lists specific aircraft by registration. N38701 is not among them.",
+  "summary": "Certain aircraft were fueled with contaminated avgas and need engine teardown or inspection.",
+  "quote": "installed on the following U.S. registered aircraft",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Inspect for fuel contamination",
+    "type": "one_time",
+    "deadline": "Within 2 h after 1995-11-28"
+   }
+  ],
+  "sha256": "4ae929ee670a16ec588cb0a2039a8dcdde72def7397e82c5f48fc36e31d667a6",
+  "read_on": "2026-12-19"
+ },
+ "95-08-10": {
+  "section": "engine",
+  "applicability": "check",
+  "reason": "Only if the turbocharger oil outlet check valve, P/N 641068, was installed or repaired on or after 1994-08-01.",
+  "summary": "A bad check valve can cause oil loss. Replace any valve stamped A3Q94, A4Q94 or A1Q95, or with no readable date.",
+  "quote": "This AD is not applicable to engines that did not have the turbocharger oil outlet check valve installed or repaired on or after August 1, 1994.",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Check turbo oil outlet check valve",
+    "type": "one_time",
+    "deadline": "Before further flight after 1995-07-10"
+   }
+  ],
+  "sha256": "988dff31bdd15d43cbb196e4c3f9b3286c4864afe37359486cc3ecb945c50e30",
+  "read_on": "2026-12-19"
+ },
+ "93-10-02": {
+  "section": "engine",
+  "applicability": "check",
+  "reason": "Only for engines listed in TCM bulletin MSB 93-12, or cylinders bought from TCM between 1992-07-29 and 1993-03-30.",
+  "summary": "A missing valve retainer key can cause engine failure. Inspect affected cylinders. Engines with 25 h or more on the effective date need no inspection.",
+  "quote": "For engines that have 25 hours or more TIS on the effective date of this AD, since new, rebuild, or factory overhaul, no inspection is required.",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Check valve retainer keys",
+    "type": "one_time",
+    "deadline": "See AD; effective 1993-08-12"
+   }
+  ],
+  "sha256": "627515d6a946bbc685a3877d2bcaa4f5e2f73e6d2e62fbe5c4055d271e9a5f3e",
+  "read_on": "2026-12-19"
+ },
+ "92-04-09": {
+  "section": "engine",
+  "applicability": "check",
+  "reason": "Covers TSIO-360 engines. Work depends on the engine serial in TCM bulletin M92-4 and on cylinders dated June to December 1991.",
+  "summary": "The rocker shaft hold-down stud can fail and stop the engine. Inspect and rework affected cylinders and torque the stud nut.",
+  "quote": "with cylinder assembly dates between June 1991 through December 1991",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Check rocker shaft hold-down studs",
+    "type": "one_time",
+    "deadline": "Before further flight after 1993-06-22"
+   }
+  ],
+  "sha256": "12991850ec24b4ed6eb073d84e42be46ade238f9f9839e0a915a9cc70d13bec6",
+  "read_on": "2026-12-19"
+ },
+ "91-19-03": {
+  "section": "engine",
+  "applicability": "check",
+  "reason": "Covers the PA-28R-201T by name. Only Champion filters CH48108 or CH48109 with listed 1988 to 1990 date codes are affected.",
+  "summary": "Some Champion oil filter elements collapse and cut oil pressure. Remove filters with the listed date codes.",
+  "quote": "determine if the filter is a Champion Part No. (P/N) CH48108 or CH48109",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Check oil filter date code",
+    "type": "one_time",
+    "deadline": "Before 1991-09-30"
+   }
+  ],
+  "sha256": "689fbf67eef503d8e5e706c1cbb8ecd9bb360a1d5c97b5a5897a054109bdb9bb",
+  "read_on": "2026-12-19"
+ },
+ "88-03-06": {
+  "section": "engine",
+  "applicability": "applies",
+  "reason": "Covers all TSIO-360 engines with an oil filter.",
+  "summary": "Oil filters P/N 649309 and 649310 can leak the engine dry. Replace them with 649923 or 649922 and log compliance even if neither was fitted.",
+  "quote": "Make appropriate log book entry showing compliance with this AD.",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Check oil filter part number",
+    "type": "one_time",
+    "deadline": "Next oil change or 10 h after 1988-04-15, whichever is first"
+   }
+  ],
+  "sha256": "5e2f0f8070c4b4f2e5b48013bc555b4bcf53f08efb5ecc638f16df8f5c3ffea9",
+  "read_on": "2026-12-19"
+ },
+ "81-16-05": {
+  "section": "engine",
+  "applicability": "check",
+  "reason": "Only if a listed Slick 4200 or 6200 series magneto is installed.",
+  "summary": "Magneto coils can crack and fail. Inspect the coil and replace it if cracked or in the affected date range.",
+  "quote": "Remove magneto and visually inspect coil for cracks",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Inspect Slick magneto coils",
+    "type": "one_time",
+    "deadline": "Within 25 h after 1981-08-06"
+   }
+  ],
+  "sha256": "881fc207e881beecd2016b0e9cc1edeaacc45510254707d38b7eed248e4c721e",
+  "read_on": "2026-12-19"
+ },
+ "81-13-10 R1": {
+  "section": "engine",
+  "applicability": "applies",
+  "reason": "Covers rebuilt TSIO-360-FB engines through serial 237331R, which includes 232820-R.",
+  "summary": "The oil pump drive can fail and oil pressure is lost. Check the breakaway torque on the oil pump drive gear nut or tach drive connector, then re-torque, replace or inspect the gear.",
+  "quote": "TSIO-360FB, all serial numbers through 237331R",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Check oil pump drive gear torque",
+    "type": "one_time",
+    "deadline": "Within 25 h after 1981-11-20"
+   }
+  ],
+  "sha256": "7a6b2ad362d7939f406fc7ac38fa61d3c03fb92f812a0c4edeea8faf89314c1c",
+  "read_on": "2026-12-19"
+ },
+ "2008-13-28": {
+  "section": "propeller",
+  "applicability": "not_applicable",
+  "reason": "Covers left-hand propellers on Lycoming LIO-360 and LO-360 engines. This airplane has a Continental TSIO-360-FB.",
+  "summary": "Propeller hubs can crack at the lubrication holes. Affected hubs get an eddy current inspection every 50 h or 12 months.",
+  "quote": "These propellers are installed on Lycoming Engines LIO-360 series and LO-360 series reciprocating engines",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Eddy current inspect hub",
+    "type": "recurring",
+    "hours": 50,
+    "months": 12,
+    "ends_when": "Hub replaced per the AD"
+   }
+  ],
+  "sha256": "e5b86b3b5643e276939af6f58b2a80b6e964e2ff921a31f81433524327a48894",
+  "read_on": "2026-12-19"
+ },
+ "2007-26-09": {
+  "section": "propeller",
+  "applicability": "check",
+  "reason": "Covers all Hartzell compact propellers with Y-shank aluminum blades. Already satisfied if the blades are serial D47534 or above, or marked PR, R or RD, or the records show AD 77-12-06R2.",
+  "summary": "Y-shank blades can crack and separate. One-time removal, inspection, rework and cold rolling of the blade shanks per Hartzell Service Bulletin 118A.",
+  "quote": "If the propeller maintenance records show compliance with AD 77-12-06R2, then compliance was previously done and no further action is required.",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Confirm blade shank inspection and cold roll",
+    "type": "one_time",
+    "deadline": "Before further flight after 2008-01-30"
+   }
+  ],
+  "sha256": "114265317b9ebf420f9337ef527f5343e3a11342ca69e10c42c12ed025180e23",
+  "read_on": "2026-12-19"
+ },
+ "2006-24-07": {
+  "section": "propeller",
+  "applicability": "not_applicable",
+  "reason": "Lists propellers serviced by Oxford Aviation (CSE) by serial number. QG1021B is not listed.",
+  "summary": "Propellers serviced by this shop may be unsafe and need inspection by another shop.",
+  "quote": "propellers that have a part number (P/N) and serial number (SN) listed in Table 1 or Table 2 of this AD",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Re-inspect CSE-serviced propeller",
+    "type": "one_time",
+    "deadline": "See AD; effective 2007-01-03"
+   }
+  ],
+  "sha256": "99d4fdeb8f3ecab7ff4812d0ec027f84b4c9916114b75c6ddd661febff8b2efd",
+  "read_on": "2026-12-19"
+ },
+ "2005-14-11": {
+  "section": "propeller",
+  "applicability": "check",
+  "reason": "Only if the propeller was last returned to service by Southern California Propeller Service of Inglewood, CA.",
+  "summary": "Work by this shop was unreliable and a blade failed. Have another shop disassemble and inspect the propeller.",
+  "quote": "within 10 hours time-in-service after the effective date of this AD",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Confirm which shop last serviced the propeller",
+    "type": "one_time",
+    "deadline": "Within 10 h after 2005-08-17"
+   }
+  ],
+  "sha256": "bcd0b276c90bb91e7a73a7c2c8150aadeb7e02a552257be287d388fbb47ce128",
+  "read_on": "2026-12-19"
+ },
+ "2003-13-17": {
+  "section": "propeller",
+  "applicability": "not_applicable",
+  "reason": "Lists propellers returned to service by T and W Propellers by hub serial number. QG1021B is not listed.",
+  "summary": "Propellers serviced by this shop may be unsafe and need to be disassembled and inspected.",
+  "quote": "propeller hub serial number (SN) listed in Table 1 of this AD",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Re-inspect T and W-serviced propeller",
+    "type": "one_time",
+    "deadline": "Within 10 h after 2003-07-18"
+   }
+  ],
+  "sha256": "24b8ade958aef5c736872c7e6c2ad2b9ba544166b71b1ea9f30129412e2cdcca",
+  "read_on": "2026-12-19"
+ },
+ "2001-07-03": {
+  "section": "propeller",
+  "applicability": "not_applicable",
+  "reason": "Lists propellers serviced by BASCO by hub serial number. QG1021B is not listed.",
+  "summary": "Propellers serviced by this shop may be unsafe and need to be disassembled, inspected and cold rolled.",
+  "quote": "Y-shank series propellers identified by hub serial numbers",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Re-inspect BASCO-serviced propeller",
+    "type": "one_time",
+    "deadline": "Within 10 h after 2001-06-04"
+   }
+  ],
+  "sha256": "b8d2bf869585881b4b12a2c2a23c9bf237b28d28c0a1123e6616a69e6fdf5edc",
+  "read_on": "2026-12-19"
+ },
+ "94-17-13": {
+  "section": "propeller",
+  "applicability": "not_applicable",
+  "reason": "Covers agricultural aircraft and turbocharged Lycoming 540 engines only. The QG hub prefix is not listed either.",
+  "summary": "Hubs can crack at the grease fitting holes. Affected hubs are inspected every 10 h or 50 h.",
+  "quote": "installed on any aircraft utilizing Textron Lycoming TIO-540 or LTIO-540",
+  "tasks": [
+   {
+    "key": "main",
+    "title": "Inspect hub for cracks",
+    "type": "recurring",
+    "hours": 50,
+    "ends_when": "Post-1983 hub fitted"
+   }
+  ],
+  "sha256": "25b1da7494fab97802c69e52af7dd1247fe616aa0ee8f066b7586c64a4d3b577",
+  "read_on": "2026-12-19"
+ }
+}
