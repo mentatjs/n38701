@@ -28,6 +28,20 @@ function adBadge(status) {
 const adHours = (v) => v == null ? '—'
     : v.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
+/* Hours are stored as tach.  An entry logged by airframe total time, or from
+   before this tach was fitted, reads as the total the logbook shows. */
+let AD_TOTAL_OFFSET = null;
+function adSetOffset(components) {
+    const a = components.find((c) => c.kind === 'airframe');
+    AD_TOTAL_OFFSET = a && a.ref_hours != null && a.ref_tach != null ? a.ref_hours - a.ref_tach : null;
+}
+function adAt(tach, source) {
+    if (AD_TOTAL_OFFSET != null && (tach < 0 || source === 'total time')) {
+        return `${adHours(tach + AD_TOTAL_OFFSET)} h airframe total`;
+    }
+    return `tach ${adHours(tach)}`;
+}
+
 function adRecurring(t) {
     if (t.type === 'event') return 'On event';
     if (t.type === 'spar') return 'At 5,000 factored h';
@@ -45,7 +59,7 @@ function adNextDue(t) {
             ? `${-t.days_left} days ago` : `${t.days_left} days`})</span>`);
     }
     if (t.due_tach != null) {
-        parts.push(`tach ${adHours(t.due_tach)} <span class="muted">(${t.hours_left < 0
+        parts.push(`${adAt(t.due_tach, t.last?.tach_source)} <span class="muted">(${t.hours_left < 0
             ? `${adHours(-t.hours_left)} h over` : `${adHours(t.hours_left)} h left`})</span>`);
     }
     if (parts.length) return parts.join('<br>');
@@ -100,7 +114,7 @@ function adRows(items) {
         <td>${adBadge(t.status)}${i.read && !i.confirmed && t.status !== 'not_applicable' && !n
             ? '<div class="muted small">summary not confirmed</div>' : ''}</td>
         <td>${t.last ? `${esc(t.last.date)}<div class="muted small">${t.last.tach == null
-            ? 'no tach' : `tach ${adHours(t.last.tach)}`}</div>` : '—'}</td>
+            ? 'no tach' : adAt(t.last.tach, t.last.tach_source)}</div>` : '—'}</td>
         <td class="wrap adnarrow">${esc(t.last?.method || '—')}</td>
         <td>${adRecurring(t)}</td>
         <td class="adnarrow wrap">${adNextDue(t)}</td>
@@ -114,6 +128,7 @@ const adShown = (items) => items.filter((i) => AD_FILTER === 'all'
 
 async function viewAds(root) {
     const d = await api('/api/ads');
+    adSetOffset(d.components);
     const comp = Object.fromEntries(d.components.map((c) => [c.kind, c]));
     const c = d.counts;
 
@@ -148,6 +163,7 @@ async function viewAds(root) {
           <span class="seg" id="ad-filter">${[['open', 'Hide not applicable'], ['action', 'Needs action'], ['all', 'All']]
             .map(([k, l]) => `<button data-f="${k}" class="${AD_FILTER === k ? 'on' : ''}">${l}</button>`).join('')}</span>
           <button class="iconbtn spacer" id="ad-sync">Check FAA for updates</button>
+          <a class="iconbtn" href="#/ads-print">Printable list</a>
           <a class="iconbtn" href="#/ads-setup">Aircraft and settings</a>
         </div>
         <div class="muted small" id="ad-syncmsg">${d.settings.last_sync
@@ -190,6 +206,7 @@ async function viewAd(root, encoded) {
     const d = await api('/api/ads');
     const i = d.items.find((x) => x.ad_number === number);
     if (!i) throw new Error(`AD ${number} is not being tracked.`);
+    adSetOffset(d.components);
     const doc = `/api/ads/document/${encodeURIComponent(number)}`;
 
     root.innerHTML = `
@@ -246,10 +263,10 @@ async function viewAd(root, encoded) {
               t.ends_when ? ` · ends when ${esc(t.ends_when)}` : ''}${t.message ? ` · ${esc(t.message)}` : ''}${
               t.note ? `<br>${esc(t.note)}` : ''}</p>
           ${t.due_date || t.due_tach != null ? `<p>Next due: ${adNextDue(t)}</p>` : ''}
-          ${t.records.length ? `<div class="tablewrap"><table class="data"><thead><tr><th>Date</th><th class="num">Tach</th>
+          ${t.records.length ? `<div class="tablewrap"><table class="data"><thead><tr><th>Date</th><th>Hours</th>
             <th>Method</th><th>Logbook page</th><th>Done by</th><th></th></tr></thead><tbody>
             ${t.records.map((r) => `<tr><td>${esc(r.date)}</td>
-              <td class="num">${adHours(r.tach)}${r.tach_source && r.tach_source !== 'entered' ? `<div class="muted small">from ${esc(r.tach_source)}</div>` : ''}</td>
+              <td>${r.tach == null ? '—' : adAt(r.tach, r.tach_source)}${r.tach_source && r.tach_source !== 'entered' ? `<div class="muted small">from ${esc(r.tach_source)}</div>` : ''}</td>
               <td class="wrap">${esc(r.method || '—')}${r.terminates ? ' <strong>(terminating)</strong>' : ''}</td>
               <td>${esc(r.logbook_ref || '—')}</td><td>${esc(r.performed_by || '—')}</td>
               <td><button class="iconbtn" data-del="${r.id}">Delete</button></td></tr>`).join('')}
@@ -269,6 +286,57 @@ async function viewAd(root, encoded) {
             catch (e) { alert(e.message); }
         };
     });
+}
+
+/* ------------------------------------------------------------------- print */
+function adPrintRow(i, t) {
+    const na = t.status === 'not_applicable';
+    const why = i.superseded ? t.message : (i.note || (i.applicability_source === 'reading' ? i.reason : ''));
+    const open = { unread: 'Not read yet', verify: 'No record; applicability not checked' }[t.status] || 'No record';
+    const method = t.last ? esc(t.last.method || '—') + (t.last.terminates ? ' (terminating action)' : '')
+        : na ? '' : open;
+    const next = na ? 'None' : t.status === 'complied' ? 'None (one-time)' : t.status === 'terminated' ? 'None (closed)'
+        : t.due_date || t.due_tach != null ? `${adNextDue(t)}${t.status === 'overdue' ? '<br><strong>OVERDUE</strong>' : ''}`
+        : t.type === 'one_time' ? esc(t.deadline || 'See AD') : esc(t.message || '');
+    const recurs = !na && t.type !== 'one_time' ? `<div class="small">${adRecurring(t)}</div>` : '';
+    return `<tr><td class="adno">${esc(i.ad_number)}</td>
+        <td><strong>${esc(i.subject || i.heading)}</strong>${i.read ? `<div class="small">${esc(t.title)}</div>` : ''}</td>
+        <td>${t.last ? `${esc(t.last.date)}<br>${t.last.tach == null ? 'hours not recorded'
+            : adAt(t.last.tach, t.last.tach_source)}` : '—'}</td>
+        <td>${na ? `<strong>Not applicable.</strong> ${esc(why || '')} ` : ''}${method}</td>
+        <td>${next.replace(/\d{4}-\d{2}-\d{2}/g, '<span class="nobr">$&</span>')}${recurs}</td>
+        <td>${esc(t.last?.logbook_ref || '—')}</td></tr>`;
+}
+
+async function viewAdPrint(root) {
+    const d = await api('/api/ads');
+    adSetOffset(d.components);
+    const year = (i) => i.effective_date || '';
+    root.innerHTML = `
+      <div class="adprint">
+        <div class="row noprint"><a href="#/ads">← All ADs</a>
+          <button class="iconbtn spacer" id="ad-print">Print or save as PDF</button></div>
+        <h1>${esc(META.aircraft.tail || 'N38701')} Airworthiness Directive Compliance</h1>
+        <p>Printed ${d.today} · ${d.tach ? `tach ${adHours(d.tach.tach)}${d.tach.estimated ? ' (estimated)' : ''}
+           as of ${d.tach.date}` : 'tach unknown'} · ${d.settings.last_sync
+            ? `FAA list checked ${dateOf(d.settings.last_sync)}` : 'FAA list never checked'}</p>
+        ${Object.entries(AD_SECTIONS).map(([kind, label]) => {
+            const c = d.components.find((x) => x.kind === kind);
+            const items = d.items.filter((i) => i.section === kind)
+                .sort((a, b) => year(b).localeCompare(year(a)));
+            return `<h2>${label}: ${esc([c.make, c.model].filter(Boolean).join(' '))}, S/N ${esc(c.serial || '—')}${
+                c.hours == null ? '' : `, ${adHours(c.hours)} h ${esc(c.hours_label)}`}</h2>
+              <table><colgroup><col style="width:9%"><col style="width:23%"><col style="width:14%">
+                <col style="width:27%"><col style="width:17%"><col style="width:10%"></colgroup>
+              <thead><tr><th>AD #</th><th>Subject</th><th>Date / hours of compliance</th>
+                <th>Method of compliance</th><th>Date / hours next due</th><th>Logbook page</th></tr></thead>
+              <tbody>${items.flatMap((i) => i.tasks.map((t) => adPrintRow(i, t))).join('')
+                || '<tr><td colspan="6">No ADs on file.</td></tr>'}</tbody></table>`;
+        }).join('')}
+        <p class="small">Tracking aid only. The aircraft maintenance records are the official record of AD compliance.
+          ADs on equipment not searched for may be missing.</p>
+      </div>`;
+    document.getElementById('ad-print').onclick = () => window.print();
 }
 
 /* ------------------------------------------------------------------- setup */

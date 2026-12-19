@@ -160,3 +160,23 @@ test('every AD status the server can send has a label', () => {
     const rank = py.slice(py.indexOf('RANK = {'), py.indexOf('ALERTING'));
     for (const [, s] of rank.matchAll(/"([a-z_]+)":/g)) assert.ok(ADS.includes(`    ${s}:`), s);
 });
+
+test('printed AD rows never present a missing record as compliance', () => {
+    const esc = (s) => String(s ?? '').replace(/</g, '&lt;');
+    const { adPrintRow, adSetOffset } = new Function('esc', `${ADS}; return { adPrintRow, adSetOffset };`)(esc);
+    adSetOffset([{ kind: 'airframe', ref_hours: 7778.4, ref_tach: 1633.7 }]);
+    const ad = { ad_number: '1-1-1', subject: 'S', read: true, applicability_source: 'reading', reason: 'Other serials.' };
+    const one = { type: 'one_time', title: 'T', deadline: 'Within 50 h' };
+
+    assert.match(adPrintRow(ad, { ...one, status: 'no_record' }), /No record/);
+    assert.match(adPrintRow(ad, { ...one, status: 'verify' }), /applicability not checked/);
+    assert.match(adPrintRow(ad, { ...one, status: 'not_applicable' }), /Not applicable\.<\/strong> Other serials/);
+
+    const last = { date: '2001-01-01', tach: -144.7, tach_source: 'total time', method: '<b>', logbook_ref: 'p. 3' };
+    const row = adPrintRow(ad, { ...one, status: 'complied', last });
+    assert.match(row, /6,000\.0 h airframe total/);
+    assert.match(row, /p\. 3/);
+    assert.ok(!row.includes('<b>'));
+    assert.match(adPrintRow(ad, { type: 'recurring', hours: 100, title: 'T', status: 'overdue', last,
+        due_tach: -44.7, hours_left: -1700 }), /6,100\.0 h airframe total[\s\S]*OVERDUE/);
+});

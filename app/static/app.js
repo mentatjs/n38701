@@ -141,6 +141,7 @@ const ROUTES = [
     [/^\/ads$/, viewAds, 'ads'],
     [/^\/ads\/([^/]+)$/, viewAd, 'ads'],
     [/^\/ads-setup$/, viewAdSetup, 'ads'],
+    [/^\/ads-print$/, viewAdPrint, 'ads'],
     [/^\/quality$/, viewQuality, 'quality'],
 ];
 

@@ -143,6 +143,9 @@ uv run python -m app.ads status    # what needs attention
 uv run python -m app.ads restore n38701_ads_backup.json   # into an empty tracker
 ```
 
+**Printable list** on the ADs page gives every AD with its latest compliance, next
+due and logbook page, laid out for letter paper, landscape.
+
 It is a tracking aid, not an airworthiness record. Summaries in
 `app/ad_reviews.json` were read by Claude from the FAA text, each with a quote
 to check it against, and stay "not confirmed" until someone signs them off.
